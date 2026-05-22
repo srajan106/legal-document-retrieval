@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Legal Search App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>⚖️ Legal Search Engine</h1>
+
+    <form method="POST">
+        <input type="text" name="query" placeholder="Search legal documents..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+        <div class="results">
+            {% for result in results %}
+                <div class="card">
+                    <h3>{{ result.filename }}</h3>
+                    <p class="score">Score: {{ result.score }}</p>
+                    <p>{{ result.preview }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

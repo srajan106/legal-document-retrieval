@@ -1,0 +1,7 @@
+nltk
+scikit-learn
+flask
+numpy
+pandas
+matplotlib
+rank-bm25
